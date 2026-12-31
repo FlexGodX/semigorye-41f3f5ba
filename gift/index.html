@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#091614">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b1c19%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23f2cf8b%22>✦</text></svg>">
+<title>С Новым годом, Лера ✨</title>
+<style>
+:root{
+ --bg-deep:#071311;
+ --bg-pine:#0f2622;
+ --bg-wine:#240e18;
+ --card:rgba(15,31,28,.78);
+ --card-wine:rgba(36,15,24,.76);
+ --gold:#f3d291;
+ --gold-soft:#e3be74;
+ --gold-line:rgba(243,210,145,.26);
+ --gold-line-strong:rgba(243,210,145,.52);
+ --ink:#fbf4e6;
+ --muted:#d9cfbe;
+ --radius:24px;
+}
+*{box-sizing:border-box}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+html,body{
+ margin:0;
+ min-height:100%;
+ background:var(--bg-deep);
+ color:var(--ink);
+ font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased;
+ overflow-x:hidden;
+}
+body{
+ position:relative;
+ background:
+  radial-gradient(120% 70% at 50% -10%,rgba(243,210,145,.16),transparent 58%),
+  radial-gradient(85% 60% at 88% 22%,rgba(128,34,56,.34),transparent 62%),
+  radial-gradient(80% 60% at 10% 78%,rgba(20,66,56,.44),transparent 65%),
+  linear-gradient(175deg,#081513 0%,#0b1d1a 46%,#180d14 100%);
+ padding:max(22px,env(safe-area-inset-top)) 16px max(34px,env(safe-area-inset-bottom));
+}
+canvas#snow{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:0;
+}
+.wrap{
+ position:relative;
+ z-index:1;
+ width:min(680px,100%);
+ margin:0 auto;
+ display:grid;
+ gap:18px;
+}
+.hero{
+ position:relative;
+ text-align:center;
+ padding:34px 24px 28px;
+ border-radius:28px;
+ background:linear-gradient(160deg,rgba(18,40,36,.84),rgba(23,14,22,.82));
+ border:1px solid var(--gold-line);
+ box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,218,.14);
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+ overflow:hidden;
+}
+.hero::before{
+ content:"";
+ position:absolute;
+ inset:-1px;
+ background:radial-gradient(circle at 50% 0%,rgba(243,210,145,.2),transparent 56%);
+ pointer-events:none;
+}
+.crest{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ padding:6px 14px;
+ border-radius:999px;
+ border:1px solid var(--gold-line);
+ background:rgba(243,210,145,.08);
+ color:var(--gold);
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:.22em;
+ text-transform:uppercase;
+}
+.star{
+ width:38px;
+ height:38px;
+ margin:14px auto 8px;
+ display:block;
+ color:var(--gold);
+ filter:drop-shadow(0 0 14px rgba(243,210,145,.42));
+}
+h1{
+ margin:6px 0 12px;
+ font:400 clamp(34px,8vw,54px)/1.05 Georgia,"Times New Roman",serif;
+ letter-spacing:-.025em;
+ color:#fff5df;
+ text-shadow:0 4px 26px rgba(0,0,0,.42);
+}
+h1 span{
+ display:inline-block;
+ background:linear-gradient(180deg,#fff7e4 0%,#f0c97e 100%);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+.lead{
+ margin:0 auto;
+ max-width:500px;
+ color:var(--muted);
+ font-size:16px;
+ line-height:1.62;
+}
+.gifts{
+ display:grid;
+ gap:16px;
+}
+.card{
+ position:relative;
+ border-radius:var(--radius);
+ padding:24px 22px 22px;
+ background:var(--card);
+ border:1px solid var(--gold-line);
+ box-shadow:0 18px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,244,218,.1);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ transition:transform .25s ease,border-color .25s ease;
+}
+.card.wine{
+ background:linear-gradient(155deg,rgba(44,16,28,.86),rgba(19,22,28,.84));
+ border-color:rgba(243,194,142,.32);
+}
+@media(hover:hover){
+ .card:hover{transform:translateY(-2px);border-color:var(--gold-line-strong)}
+}
+.card-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px 10px;
+ margin-bottom:10px;
+}
+.badge{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:.16em;
+ text-transform:uppercase;
+ color:var(--gold);
+}
+.pill-note{
+ font-size:11px;
+ color:#f8dfb0;
+ padding:4px 10px;
+ border-radius:999px;
+ background:rgba(243,210,145,.11);
+ border:1px solid rgba(243,210,145,.22);
+ white-space:nowrap;
+}
+h2{
+ margin:0 0 10px;
+ font:400 clamp(24px,5.5vw,31px)/1.14 Georgia,"Times New Roman",serif;
+ color:#fff5e1;
+ letter-spacing:-.015em;
+}
+.card p{
+ margin:0 0 14px;
+ color:var(--muted);
+ font-size:15px;
+ line-height:1.58;
+}
+.chips{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ margin:0 0 18px;
+ padding:0;
+ list-style:none;
+}
+.chips li{
+ font-size:12.5px;
+ color:#f3e6cc;
+ padding:5px 11px;
+ border-radius:999px;
+ background:rgba(255,244,218,.07);
+ border:1px solid rgba(243,210,145,.18);
+}
+.invite-box{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:13px 14px;
+ margin:4px 0 14px;
+ border-radius:16px;
+ background:rgba(8,14,15,.55);
+ border:1px dashed rgba(243,210,145,.46);
+}
+.invite-meta{
+ display:grid;
+ gap:2px;
+}
+.invite-meta small{
+ font-size:10.5px;
+ letter-spacing:.14em;
+ text-transform:uppercase;
+ color:var(--gold-soft);
+ font-weight:700;
+}
+.invite-code{
+ font:700 19px/1.2 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+ letter-spacing:.08em;
+ color:#fff5df;
+ user-select:all;
+}
+.copy-btn{
+ appearance:none;
+ border:1px solid var(--gold-line-strong);
+ background:rgba(243,210,145,.14);
+ color:#fff1d2;
+ font:600 13.5px/1 inherit;
+ padding:11px 14px;
+ border-radius:12px;
+ cursor:pointer;
+ touch-action:manipulation;
+ transition:background .2s ease,transform .15s ease;
+}
+.copy-btn:active{transform:scale(.97)}
+.copy-btn.copied{
+ background:rgba(116,204,152,.22);
+ border-color:rgba(145,232,180,.62);
+ color:#dbffe9;
+}
+.steps{
+ margin:0 0 18px;
+ padding:12px 14px;
+ border-radius:14px;
+ background:rgba(255,244,218,.045);
+ border:1px solid rgba(255,244,218,.08);
+ font-size:13.5px;
+ color:#e8decb;
+ display:grid;
+ gap:6px;
+}
+.steps div{
+ display:flex;
+ gap:9px;
+ align-items:flex-start;
+}
+.steps b{
+ flex:none;
+ width:20px;
+ height:20px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:11px;
+ background:rgba(243,210,145,.18);
+ color:var(--gold);
+ margin-top:1px;
+}
+.actions{
+ display:grid;
+ gap:10px;
+}
+.btn{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ width:100%;
+ min-height:50px;
+ padding:13px 18px;
+ border-radius:14px;
+ text-decoration:none;
+ font-weight:700;
+ font-size:15px;
+ letter-spacing:.01em;
+ touch-action:manipulation;
+ transition:transform .16s ease,filter .2s ease,background .2s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn-gold{
+ background:linear-gradient(180deg,#f7dc9f 0%,#e5bc6e 100%);
+ color:#18241e;
+ box-shadow:0 8px 24px rgba(243,210,145,.24);
+}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-wine{
+ background:linear-gradient(180deg,#8d2c42 0%,#6c1d30 100%);
+ color:#fff2dc;
+ border:1px solid rgba(243,210,145,.34);
+ box-shadow:0 8px 24px rgba(114,24,46,.35);
+}
+.btn-wine:hover{filter:brightness(1.08)}
+.btn-ghost{
+ background:rgba(255,244,218,.07);
+ color:#f8e8c8;
+ border:1px solid rgba(243,210,145,.26);
+ font-weight:600;
+ font-size:14px;
+ min-height:46px;
+}
+.btn-ghost:hover{background:rgba(255,244,218,.13)}
+.tip{
+ margin:10px 0 0;
+ font-size:12.5px;
+ color:#bfb4a3;
+ text-align:center;
+}
+.footer-card{
+ text-align:center;
+ padding:22px 20px;
+ border-radius:22px;
+ background:rgba(13,26,24,.68);
+ border:1px solid rgba(243,210,145,.18);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+}
+.footer-card p{
+ margin:0 0 14px;
+ font:400 17px/1.55 Georgia,"Times New Roman",serif;
+ color:#f7ebd4;
+}
+.wish-btn{
+ appearance:none;
+ border:1px solid var(--gold-line-strong);
+ background:rgba(243,210,145,.11);
+ color:var(--gold);
+ padding:11px 18px;
+ border-radius:999px;
+ font:600 14px/1 inherit;
+ cursor:pointer;
+ touch-action:manipulation;
+ transition:background .2s ease,transform .15s ease;
+}
+.wish-btn:hover{background:rgba(243,210,145,.2)}
+.wish-btn:active{transform:scale(.97)}
+#toast{
+ margin:12px 0 0;
+ min-height:20px;
+ font-size:13.5px;
+ color:#f5da9c;
+ opacity:0;
+ transition:opacity .35s ease;
+}
+#toast.show{opacity:1}
+@media(min-width:600px){
+ body{padding:36px 24px 48px}
+ .hero{padding:42px 38px 34px}
+ .card{padding:28px 28px 24px}
+ .actions.two{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="wrap">
+ <header class="hero">
+  <div class="crest"><span>✦</span><span>С наступающим Новым годом</span><span>✦</span></div>
+  <svg class="star" viewBox="-30 -30 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+   <path d="M0 -27L5.5 -11.5L0 -3L-5.5 -11.5Z"/>
+   <path d="M0 27L5.5 11.5L0 3L-5.5 11.5Z"/>
+   <path d="M-27 0L-11.5 -5.5L-3 0L-11.5 5.5Z"/>
+   <path d="M27 0L11.5 -5.5L3 0L11.5 5.5Z"/>
+   <path d="M-19 -19L-6 -10L-2.2 -2.2L-10 -6Z"/>
+   <path d="M19 19L6 10L2.2 2.2L10 6Z"/>
+   <path d="M19 -19L10 -6L2.2 -2.2L6 -10Z"/>
+   <path d="M-19 19L-10 6L-2.2 2.2L-6 10Z"/>
+  </svg>
+  <h1><span>Лера, с Новым годом!</span></h1>
+  <p class="lead">
+   Пусть новый год будет тёплым, красивым и щедрым на яркие встречи, вдохновение и самые вкусные поводы для тостов.
+   Собрал для тебя два личных подарка — открываются прямо с телефона.
+  </p>
+ </header>
+
+ <section class="gifts" aria-label="Новогодние подарки">
+  <article class="card">
+   <div class="card-head">
+    <span class="badge">✦ Подарок 01 · 3D-путешествие</span>
+    <span class="pill-note">Со звуком 🎧</span>
+   </div>
+   <h2>Семигорье и Имение «Сикоры»</h2>
+   <p>
+    Интерактивная 3D-долина Семигорья с твоей экскурсией, прогулкой внутри винодельни в 360°, тремя тайниками и новогодней мини-игрой во дворе у ёлки.
+   </p>
+   <ul class="chips">
+    <li>14 остановок с экскурсией</li>
+    <li>360° внутри имения</li>
+    <li>Зимний режим со снегом</li>
+    <li>Квест «Последняя бутылка»</li>
+   </ul>
+   <div class="actions two">
+    <a class="btn btn-gold" href="https://flexgodx.github.io/semigorye-41f3f5ba/" target="_blank" rel="noopener">
+     Открыть 3D-Семигорье →
+    </a>
+    <a class="btn btn-ghost" href="https://flexgodx.github.io/semigorye-41f3f5ba/#horror" target="_blank" rel="noopener">
+     Новогодний хоррор 🍷
+    </a>
+   </div>
+   <p class="tip">Для лучшего звука и графики включи звук на телефоне и открывай в Safari или Chrome.</p>
+  </article>
+
+  <article class="card wine">
+   <div class="card-head">
+    <span class="badge">✦ Подарок 02 · Личный доступ</span>
+    <span class="pill-note">Новогодняя тема до 20 января 🎄</span>
+   </div>
+   <h2>event-helper</h2>
+   <p>
+    С наступающим! Это твой личный подарок — <strong>event-helper</strong>.
+    Внутри — всё для винодельни, гостей и тайминга, а в разделе <strong>«Подарок»</strong> спрятан сюрприз. Новогодняя тема уже ждёт тебя до 20 января.
+   </p>
+   <div class="invite-box">
+    <div class="invite-meta">
+     <small>Код приглашения</small>
+     <span class="invite-code" id="inviteCode">LERA-95E7AB00</span>
+    </div>
+    <button type="button" class="copy-btn" id="copyBtn">Скопировать код</button>
+   </div>
+   <div class="steps">
+    <div><b>1</b><span>Открой <strong>event-helper</strong> по кнопке ниже и нажми <strong>«Зарегистрироваться»</strong>.</span></div>
+    <div><b>2</b><span>Вставь код приглашения <strong>LERA-95E7AB00</strong> — и загляни в раздел <strong>«Подарок»</strong>.</span></div>
+   </div>
+   <div class="actions">
+    <a class="btn btn-wine" href="https://event-helper.48.103.137.195.sslip.io" target="_blank" rel="noopener">
+     Открыть event-helper →
+    </a>
+   </div>
+  </article>
+ </section>
+
+ <footer class="footer-card">
+  <p>Пусть в новом году всё складывается легко, красиво и точно по твоему таймингу 🥂</p>
+  <button type="button" class="wish-btn" id="wishBtn">✨ Зажечь новогодние огни</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+ </footer>
+</main>
+
+<script>
+const codeText = 'LERA-95E7AB00'
+const copyBtn = document.getElementById('copyBtn')
+const toast = document.getElementById('toast')
+const wishBtn = document.getElementById('wishBtn')
+
+function showToast(text) {
+ toast.textContent = text
+ toast.classList.add('show')
+ clearTimeout(showToast.t)
+ showToast.t = setTimeout(() => toast.classList.remove('show'), 3600)
+}
+
+copyBtn.addEventListener('click', async () => {
+ let ok = false
+ try {
+  if (navigator.clipboard && window.isSecureContext) {
+   await navigator.clipboard.writeText(codeText)
+   ok = true
+  }
+ } catch {}
+ if (!ok) {
+  const ta = document.createElement('textarea')
+  ta.value = codeText
+  ta.setAttribute('readonly', '')
+  ta.style.position = 'fixed'
+  ta.style.opacity = '0'
+  document.body.appendChild(ta)
+  ta.select()
+  try { ok = document.execCommand('copy') } catch {}
+  ta.remove()
+ }
+ copyBtn.textContent = ok ? '✓ Скопировано' : 'Выдели код выше'
+ copyBtn.classList.toggle('copied', ok)
+ if (ok) {
+  burst(copyBtn.getBoundingClientRect())
+  setTimeout(() => {
+   copyBtn.textContent = 'Скопировать код'
+   copyBtn.classList.remove('copied')
+  }, 2400)
+ }
+})
+
+const canvas = document.getElementById('snow')
+const ctx = canvas.getContext('2d')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+let W = 0, H = 0, dpr = 1
+const flakes = []
+const sparks = []
+
+function resize() {
+ dpr = Math.min(devicePixelRatio || 1, 2)
+ W = innerWidth
+ H = innerHeight
+ canvas.width = Math.floor(W * dpr)
+ canvas.height = Math.floor(H * dpr)
+ ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+}
+resize()
+addEventListener('resize', resize)
+
+const count = Math.min(72, Math.max(36, Math.floor(W / 12)))
+for (let i = 0; i < count; i++) {
+ const gold = i % 5 === 0
+ flakes.push({
+  x: Math.random() * W,
+  y: Math.random() * H,
+  r: gold ? 1.4 + Math.random() * 2.1 : 0.9 + Math.random() * 2.2,
+  vy: 0.25 + Math.random() * 0.65,
+  vx: (Math.random() - 0.5) * 0.35,
+  phase: Math.random() * Math.PI * 2,
+  alpha: gold ? 0.28 + Math.random() * 0.45 : 0.22 + Math.random() * 0.5,
+  gold,
+ })
+}
+
+function burst(rect) {
+ if (reduced) return
+ const cx = rect ? rect.left + rect.width / 2 : W / 2
+ const cy = rect ? rect.top + rect.height / 2 : H * 0.38
+ for (let i = 0; i < 34; i++) {
+  const a = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.25
+  const speed = 1.6 + Math.random() * 4.4
+  sparks.push({
+   x: cx, y: cy,
+   vx: Math.cos(a) * speed,
+   vy: Math.sin(a) * speed - 1.2,
+   life: 1,
+   r: 1.5 + Math.random() * 2.4,
+   hue: Math.random() > 0.3 ? '247,214,142' : '255,244,224',
+  })
+ }
+}
+
+const wishes = [
+ 'С наступающим Новым годом! Пусть каждый день будет как праздник ✨',
+ 'За тёплое Семигорье, красивые события и самые счастливые моменты 🥂',
+ 'Пусть новый год принесёт море радости, уюта и вдохновения 🎄',
+]
+let wishIndex = 0
+wishBtn.addEventListener('click', () => {
+ burst(wishBtn.getBoundingClientRect())
+ showToast(wishes[wishIndex % wishes.length])
+ wishIndex++
+})
+
+function draw(now) {
+ ctx.clearRect(0, 0, W, H)
+ const t = now * 0.001
+ for (const f of flakes) {
+  if (!reduced) {
+   f.y += f.vy
+   f.x += f.vx + Math.sin(t * 0.7 + f.phase) * 0.22
+   if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W }
+   if (f.x > W + 10) f.x = -10
+   if (f.x < -10) f.x = W + 10
+  }
+  const twinkle = f.gold ? 0.65 + 0.35 * Math.sin(t * 2.4 + f.phase) : 1
+  ctx.beginPath()
+  ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
+  ctx.fillStyle = f.gold
+   ? `rgba(246,214,146,${(f.alpha * twinkle).toFixed(3)})`
+   : `rgba(255,250,240,${f.alpha.toFixed(3)})`
+  ctx.fill()
+ }
+ for (let i = sparks.length - 1; i >= 0; i--) {
+  const s = sparks[i]
+  s.x += s.vx
+  s.y += s.vy
+  s.vy += 0.07
+  s.vx *= 0.985
+  s.life -= 0.022
+  if (s.life <= 0) { sparks.splice(i, 1); continue }
+  ctx.beginPath()
+  ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2)
+  ctx.fillStyle = `rgba(${s.hue},${s.life.toFixed(3)})`
+  ctx.fill()
+ }
+ if (!reduced || sparks.length) requestAnimationFrame(draw)
+}
+requestAnimationFrame(draw)
+</script>
+</body>
+</html>
