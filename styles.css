@@ -85,8 +85,10 @@ body:has(#journey:not([hidden])):before{content:'';position:fixed;inset:0;backgr
 .place-entry p{margin:5px 0 8px}
 .place-entry a,#placeSource{display:inline-block;color:#edcb8e;font-size:13px;margin:4px 0}
 #placePins{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.place-pin{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:auto;background:#102d29f7;color:#fff0c9;border:1px solid #f0ce8d;padding:4px 7px;font-size:11px}
-.place-pin:hover,.place-pin:focus-visible{background:#ffdc92;color:#102d29;z-index:1}
+.place-pin{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:auto;background:#102d29f0;color:#fff0c9;border:1px solid #f0ce8d88;padding:4px 8px;font-size:11px;border-radius:999px}
+.place-pin.sikory-pin{background:#5d1f30f2;color:#fff3d6;border:1px solid #f5cf84;font-weight:700;box-shadow:0 4px 16px #09060c55;z-index:2}
+.place-pin.sikory-hero{background:#76273af5;padding:6px 12px;font-size:12px}
+.place-pin:hover,.place-pin:focus-visible{background:#ffdc92;color:#102d29;z-index:3}
 .place-pin::after{content:'';position:absolute;left:50%;bottom:-7px;width:5px;height:5px;border-radius:50%;background:#f0ce8d}
 #pins .background-label{opacity:.55}
 body:has(#journey:not([hidden])) #placePins,body:has(#places:not([hidden])) #placePins{display:none}

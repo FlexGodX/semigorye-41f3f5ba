@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23102d29%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23f0ce8d%22>✦</text></svg>"><title>Семигорье · Экскурсия с Валерией</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23102d29%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23f0ce8d%22>✦</text></svg>"><title>Имение «Сикоры» · Экскурсия с Валерией</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{background:#dfdfd1;color:#fcf6e6;font:14px Arial,sans-serif}canvas{display:block}section,nav,aside,footer,#pins,#load{position:fixed;z-index:2}section,nav,aside,details[open]{background:#152f29f5;box-shadow:0 5px 28px #16281633;border-radius:16px}section{left:24px;top:24px;padding:20px 22px;width:252px}small{letter-spacing:2px;color:#e2c782;font-size:10px}h1{font:46px Georgia;margin:5px 0 0;letter-spacing:-2px}p{margin:6px 0 14px;line-height:1.5;color:#dedfcb;font-size:13px}button,summary{cursor:pointer;color:inherit;font:inherit;border:none;background:none;touch-action:manipulation}button{padding:11px 15px;border-radius:11px}button:hover,summary:hover{background:#ffffff20}button[aria-pressed=true]{background:#f3e8cd;color:#18322b}label{display:block;padding:5px 0;cursor:pointer}input{accent-color:#e6be66;vertical-align:middle;margin:0 9px 2px 0}summary{padding:10px 0;color:#e5cd98}details[open]{padding:0 12px;max-height:50vh;overflow:auto}a{color:inherit}nav{bottom:38px;left:50%;transform:translateX(-50%);padding:6px;white-space:nowrap}aside{right:24px;top:24px;padding:5px;display:grid}aside button{font-size:22px;width:44px;padding:10px 0}#north{font:12px Arial;display:grid;gap:4px}#arrow{color:#eaca89;font-size:22px}footer{bottom:0;width:100%;display:flex;justify-content:space-between;font-size:11px;padding:5px 12px;background:#152f29db}#pins{pointer-events:none;inset:0;overflow:hidden}#pins span{position:absolute;white-space:nowrap;transform:translate(-50%,-100%);font-weight:600;text-shadow:0 1px 4px #152f29,1px 0 3px #152f29}#pins span:after{content:'';display:block;margin:5px auto;width:6px;height:6px;border-radius:50%;background:#ffefc6;box-shadow:0 0 0 2px #43382b}#pins .main{background:#762e3a;padding:9px 14px;border-radius:25px;cursor:pointer;pointer-events:auto;text-shadow:none}#pins .main:after{position:absolute;left:50%;bottom:-18px}#load{top:48%;left:50%;transform:translateX(-50%);color:#18322b;background:#fff5da;padding:18px;border-radius:14px}
 @media(max-width:700px){section{left:10px;top:10px;width:192px;padding:12px}h1{font-size:32px}section>p,footer span{display:none}small{font-size:8px}label,summary{font-size:12px;padding:4px 0}aside{right:10px;top:10px}nav button{font-size:12px;padding:11px 8px}#pins{font-size:12px}footer{justify-content:center}details[open]{width:245px}}
@@ -27,22 +27,23 @@
 <footer><span id="coords"></span><div><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ODbL　 /　 <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a></div></footer>
 <article id="journey">
  <button class="cross" id="journeyClose" aria-label="Закрыть меню">×</button>
- <div class="identity"><i></i><small>ЭКСКУРСИЯ<br>С ВАЛЕРИЕЙ</small></div>
- <h2>Семигорье</h2>
- <p>От лесных троп и смотровых площадок до виноградников и погребов Семигорья.</p>
- <button class="gold" id="begin">Начать экскурсию <b>→</b></button>
- <button id="launch">Свободный полёт <b>↗</b></button>
- <button id="openPlaces">Достопримечательности <b>→</b></button>
+ <div class="identity"><i></i><small>ЭКСКУРСИЯ ПО ИМЕНИЮ<br>С ВАЛЕРИЕЙ</small></div>
+ <h2>Сикоры</h2>
+ <p>Гравитационная винодельня, сад на крыше, террасы Красностопа, 360° внутри погребов и вся долина Семигорья вокруг.</p>
+ <button class="gold" id="begin">Начать экскурсию по Сикорам <b>→</b></button>
  <button id="goInside">Внутри имения <b>360°</b></button>
+ <button id="launch">Свободный полёт <b>↗</b></button>
+ <button id="openPlaces">Объекты Сикор и Семигорья <b>→</b></button>
  <button id="playHorror">Новогодний хоррор <b>✦</b></button>
  <button id="secrets"></button>
  <div id="hiddenList" hidden><button id="hidden0"></button><button id="hidden1"></button><button id="hidden2"></button></div>
 </article>
-<article id="places" hidden aria-label="Достопримечательности Семигорья">
+<article id="places" hidden aria-label="Объекты Сикор и Семигорья">
  <button class="cross" id="closePlaces" aria-label="Закрыть путеводитель">×</button>
- <h3>Достопримечательности</h3>
- <p>Выберите место или откройте схему из источника.</p>
+ <h3>Сикоры и Семигорье</h3>
+ <p>Ключевые зоны имения «Сикоры» и достопримечательности долины вокруг.</p>
  <div id="placeList"></div>
+ <p><a href="https://sikory.ru/" target="_blank" rel="noopener">Имение «Сикоры» · официальный сайт ↗</a></p>
  <p><a href="https://rvwa.ru/images/07ea/01/15/3071938.pdf" target="_blank" rel="noopener">АВВР · Виноградо-винодельческий район «Семигорье» (PDF) ↗</a></p>
 </article>
 <article id="narrator" hidden>
@@ -53,9 +54,9 @@
  <div class="actions"><button id="replay">Повторить</button><button id="silence">Без звука</button><button id="autoplay">Авто</button><button id="freeFromStop">В полёт ↗</button></div>
  <div class="actions"><button id="backStop" aria-label="Назад">←</button><button id="more">Ещё об этом</button><button class="gold" id="forward"></button></div>
 </article>
-<div id="placePins" aria-label="Метки достопримечательностей"></div>
+<div id="placePins" aria-label="Метки имения и Семигорья"></div>
 <div id="aim"></div><button id="ask" class="gold">Лера, что здесь?</button>
-<div id="interior" hidden><iframe id="inside" title="Имение Сикоры" allow="autoplay"></iframe><button id="returnMap">← Семигорье</button></div>
+<div id="interior" hidden><iframe id="inside" title="Имение Сикоры" allow="autoplay"></iframe><button id="returnMap">← Сикоры</button></div>
 <div id="load">Загрузка рельефа…</div>
 <div id="horror" hidden>
  <div class="h-vignette"></div>
