@@ -1,0 +1,104 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23102d29%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23f0ce8d%22>✦</text></svg>"><title>Семигорье · Экскурсия с Валерией</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{background:#dfdfd1;color:#fcf6e6;font:14px Arial,sans-serif}canvas{display:block}section,nav,aside,footer,#pins,#load{position:fixed;z-index:2}section,nav,aside,details[open]{background:#152f29f5;box-shadow:0 5px 28px #16281633;border-radius:16px}section{left:24px;top:24px;padding:20px 22px;width:252px}small{letter-spacing:2px;color:#e2c782;font-size:10px}h1{font:46px Georgia;margin:5px 0 0;letter-spacing:-2px}p{margin:6px 0 14px;line-height:1.5;color:#dedfcb;font-size:13px}button,summary{cursor:pointer;color:inherit;font:inherit;border:none;background:none;touch-action:manipulation}button{padding:11px 15px;border-radius:11px}button:hover,summary:hover{background:#ffffff20}button[aria-pressed=true]{background:#f3e8cd;color:#18322b}label{display:block;padding:5px 0;cursor:pointer}input{accent-color:#e6be66;vertical-align:middle;margin:0 9px 2px 0}summary{padding:10px 0;color:#e5cd98}details[open]{padding:0 12px;max-height:50vh;overflow:auto}a{color:inherit}nav{bottom:38px;left:50%;transform:translateX(-50%);padding:6px;white-space:nowrap}aside{right:24px;top:24px;padding:5px;display:grid}aside button{font-size:22px;width:44px;padding:10px 0}#north{font:12px Arial;display:grid;gap:4px}#arrow{color:#eaca89;font-size:22px}footer{bottom:0;width:100%;display:flex;justify-content:space-between;font-size:11px;padding:5px 12px;background:#152f29db}#pins{pointer-events:none;inset:0;overflow:hidden}#pins span{position:absolute;white-space:nowrap;transform:translate(-50%,-100%);font-weight:600;text-shadow:0 1px 4px #152f29,1px 0 3px #152f29}#pins span:after{content:'';display:block;margin:5px auto;width:6px;height:6px;border-radius:50%;background:#ffefc6;box-shadow:0 0 0 2px #43382b}#pins .main{background:#762e3a;padding:9px 14px;border-radius:25px;cursor:pointer;pointer-events:auto;text-shadow:none}#pins .main:after{position:absolute;left:50%;bottom:-18px}#load{top:48%;left:50%;transform:translateX(-50%);color:#18322b;background:#fff5da;padding:18px;border-radius:14px}
+@media(max-width:700px){section{left:10px;top:10px;width:192px;padding:12px}h1{font-size:32px}section>p,footer span{display:none}small{font-size:8px}label,summary{font-size:12px;padding:4px 0}aside{right:10px;top:10px}nav button{font-size:12px;padding:11px 8px}#pins{font-size:12px}footer{justify-content:center}details[open]{width:245px}}
+</style>
+<style>
+#fly{background:#f4ce80;color:#203129;font-weight:bold;padding:10px 20px;margin-top:8px;width:100%}
+#hud,#pad{display:none}.flying #hud,.flying #pad{display:flex;position:fixed;z-index:5;background:#10251fcf;border-radius:14px;align-items:center;gap:8px;padding:8px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.flying #hud{top:14px;font-size:12px;padding:12px 18px}.flying #pad{bottom:38px;touch-action:none;user-select:none}
+.flying #pad button{background:#ffffff17;font-size:17px;touch-action:none}.flying #pad button:active{background:#af7835}
+.flying nav,.flying #pins,.flying section>*:not(#fly){display:none}
+.flying section{width:auto;padding:0}.flying #fly{margin:0}.flying canvas{cursor:grab;touch-action:none}
+@media(max-width:820px){#hud span{display:none}.flying #pad{gap:3px}.flying #pad button{padding:10px 12px}.flying #hud{top:10px}.flying #fly{padding:10px}}
+</style>
+<div id="hud"><strong id="alt"></strong><span>　WASD движение　·　Q / E высота　·　Shift быстрее　·　Тяните для обзора　·　Esc выход</span></div>
+<div id="pad"><button data-key="KeyA" aria-label="Влево">←</button><button data-key="KeyW" aria-label="Вперёд">↑</button><button data-key="KeyS" aria-label="Назад">↓</button><button data-key="KeyD" aria-label="Вправо">→</button><button data-key="KeyQ">− м</button><button data-key="KeyE">+ м</button></div>
+<link rel="stylesheet" href="./styles.css"><div id="flakes" hidden></div><div id="pins"></div>
+<section><small>СЕМИГОРЬЕ　 /　 КУБАНЬ</small><h1>Сикоры</h1><p>4,74 × 5,56 км　·　3D-карта</p>
+<button id="menuTour">Экскурсия</button><button id="season" aria-pressed="true">Новогодняя карта</button><label><input type="checkbox" checked id="limits">Контур терруара</label>
+<label><input type="checkbox" checked id="names">Названия</label>
+<label><input type="checkbox" checked id="woods">Деревья</label>
+<button id="fly" aria-pressed="false">Полёт</button><button id="horror-open" type="button">Новогодний хоррор</button><details><summary>О карте и управлении</summary><p>Кнопка «Новогодняя карта» переключает зиму и лето. Праздничные украшения вымышлены. Левая кнопка вращает, правая сдвигает, колесо меняет масштаб. На экране используйте один или два пальца. Двойной щелчок переносит в полёт к точке. F переключает режим. WASD перемещает, Q и E меняют высоту, Shift ускоряет, пробел замедляет. Для обзора тяните мышью.</p>
+<p>Золотая линия соединяет вершины из <a href="https://rvwa.ru/images/07e9/06/06/2659870.pdf#page=10" target="_blank">таблицы АВВР</a>. Получается ≈61,8 га. В тексте указано 47,4 га. Контур не подтверждает права собственности.</p>
+<p>Имение реконструировано по фото. Высоты домов без данных, ряды лоз, деревья и площадка имения смоделированы приблизительно. Рельеф по AWS Terrain Tiles, детализация порядка 27 м.</p></details></section>
+<aside><button id="north" title="На север"><span id="arrow">▲</span>С</button><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button></aside>
+<nav><button>Долина</button><button>Терруар</button><button>Имение</button><button>Сверху</button><button>Ёлка</button></nav>
+<footer><span id="coords"></span><div><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ODbL　 /　 <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a></div></footer>
+<article id="journey">
+ <button class="cross" id="journeyClose" aria-label="Закрыть меню">×</button>
+ <div class="identity"><i></i><small>ЭКСКУРСИЯ<br>С ВАЛЕРИЕЙ</small></div>
+ <h2>Семигорье</h2>
+ <p>От лесных троп и смотровых площадок до виноградников и погребов Семигорья.</p>
+ <button class="gold" id="begin">Начать экскурсию <b>→</b></button>
+ <button id="launch">Свободный полёт <b>↗</b></button>
+ <button id="openPlaces">Достопримечательности <b>→</b></button>
+ <button id="goInside">Внутри имения <b>360°</b></button>
+ <button id="playHorror">Новогодний хоррор <b>✦</b></button>
+ <button id="secrets"></button>
+ <div id="hiddenList" hidden><button id="hidden0"></button><button id="hidden1"></button><button id="hidden2"></button></div>
+</article>
+<article id="places" hidden aria-label="Достопримечательности Семигорья">
+ <button class="cross" id="closePlaces" aria-label="Закрыть путеводитель">×</button>
+ <h3>Достопримечательности</h3>
+ <p>Выберите место или откройте схему из источника.</p>
+ <div id="placeList"></div>
+ <p><a href="https://rvwa.ru/images/07ea/01/15/3071938.pdf" target="_blank" rel="noopener">АВВР · Виноградо-винодельческий район «Семигорье» (PDF) ↗</a></p>
+</article>
+<article id="narrator" hidden>
+ <button class="cross" id="shut" aria-label="Закрыть рассказ">×</button>
+ <div class="identity"><i></i><div><small id="chapter"></small><h3 id="where"></h3></div></div>
+ <p id="words" aria-live="polite"></p>
+ <a id="placeSource" target="_blank" rel="noopener" hidden>Официальный источник ↗</a>
+ <div class="actions"><button id="replay">Повторить</button><button id="silence">Без звука</button><button id="autoplay">Авто</button><button id="freeFromStop">В полёт ↗</button></div>
+ <div class="actions"><button id="backStop" aria-label="Назад">←</button><button id="more">Ещё об этом</button><button class="gold" id="forward"></button></div>
+</article>
+<div id="placePins" aria-label="Метки достопримечательностей"></div>
+<div id="aim"></div><button id="ask" class="gold">Лера, что здесь?</button>
+<div id="interior" hidden><iframe id="inside" title="Имение Сикоры" allow="autoplay"></iframe><button id="returnMap">← Семигорье</button></div>
+<div id="load">Загрузка рельефа…</div>
+<div id="horror" hidden>
+ <div class="h-vignette"></div>
+ <div class="h-head">
+  <div class="h-count"><small>БУТЫЛКИ</small><strong id="h-count">0 / 6</strong><div id="h-pips" aria-hidden="true"></div></div>
+  <div id="h-guide"><span id="h-arrow" aria-hidden="true">↑</span><span id="h-target"></span></div>
+  <button id="h-close" type="button">На карту</button>
+ </div>
+ <div id="h-hud" hidden>
+  <div class="h-cross" aria-hidden="true"></div>
+  <div id="h-status" role="status"></div>
+  <div class="h-bottom"><label>ВЫНОСЛИВОСТЬ <meter id="h-stamina" min="0" max="1" value="1"></meter></label><span>WASD · мышь · Shift</span></div>
+  <div id="h-pad"><button data-hold="KeyW" aria-label="Вперёд">↑</button><button data-hold="KeyA" aria-label="Влево">←</button><button data-hold="KeyS" aria-label="Назад">↓</button><button data-hold="KeyD" aria-label="Вправо">→</button><button data-hold="ShiftLeft">Бег</button></div>
+ </div>
+ <div id="h-intro" class="h-curtain">
+  <div class="h-card">
+   <small>СИКОРЫ · НОВОГОДНЯЯ НОЧЬ</small>
+   <h2>Последняя<br>бутылка</h2>
+   <p>Собери шесть бутылок во дворе винодельни и возвращайся к ёлке до того, как тебя настигнет Лера.</p>
+   <p class="h-controls">WASD — идти, мышь — смотреть, Shift — бежать.<br>На телефоне тяни по экрану для обзора.</p>
+   <button type="button" id="h-start">Выйти во двор <span aria-hidden="true">↗</span></button>
+  </div>
+ </div>
+ <div id="h-cellar" hidden>
+  <div class="h-cellar-photo"></div>
+  <div class="h-cellar-title"><small>ПОД ВИНОДЕЛЬНЕЙ</small><h2>Винный погреб</h2></div>
+  <div class="h-hotspots">
+   <button id="h-barrels" type="button">Осмотреть бочки</button>
+   <button id="h-door" type="button">Проверить дверь</button>
+  </div>
+  <div class="h-cellar-copy"><strong id="h-cellar-inventory">Ключа нет</strong><p id="h-cellar-hint" role="status">Лера заперла тебя в погребе. Найди ключ, чтобы выйти во двор.</p>
+  <a href="https://agroturkuban.ru/product/vinodelni/imenie-sikory/" target="_blank" rel="noopener">Фото · Агротуризм Кубани</a></div>
+ </div>
+ <div id="h-win" class="h-curtain" hidden>
+  <div class="h-card">
+   <small>ВСЕ 6 БУТЫЛОК СОБРАНЫ</small>
+   <h2>С Новым<br>годом!</h2>
+   <p>Двор снова тих. Выбери бокал на новогодней дегустации у ёлки.</p>
+   <div id="h-tastes"><button type="button">Рислинг</button><button type="button">Розе</button><button type="button">Красностоп</button></div>
+   <p id="h-taste-note" role="status">Выбери вино, чтобы открыть дегустационную заметку.</p>
+   <button id="h-again" type="button">Сыграть ещё раз</button>
+  </div>
+ </div>
+</div>
+
+<script defer src="./app.js"></script></html>
